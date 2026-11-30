@@ -1,16 +1,13 @@
 ---
-const title = 'Inicio';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<!doctype html>
-<html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
-	</head>
-	<body>
-		<h1>{title}</h1>
-	</body>
-</html>
+<BaseLayout
+  title="IMPERIA | Impermeabilización, rehabilitación y reformas"
+  description="Especialistas en impermeabilización, rehabilitación y reformas integrales. Diagnóstico honesto, ejecución cuidada y garantía por escrito."
+>
+  <main id="contenido" class="container section">
+    <h1 class="display">Obra bien hecha, desde la base.</h1>
+    <p>Impermeabilización, rehabilitación y reformas con garantía por escrito.</p>
+  </main>
+</BaseLayout>
