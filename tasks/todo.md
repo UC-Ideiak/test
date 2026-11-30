@@ -39,7 +39,7 @@ Plan técnico: `tasks/plan.md` · Especificación: `SPEC.md`
 ## Checkpoint: Core Sections
 
 - [x] Hero + servicios + proceso visibles y navegables.
-- [ ] Sin desbordamiento horizontal a 320/768/1024 px (pendiente de verificación en navegador).
+- [x] Sin desbordamiento horizontal a 320/768/1024 px (verificado en navegador en Task 7).
 
 ## Phase 3: Capture and Polish
 
@@ -67,4 +67,15 @@ Plan técnico: `tasks/plan.md` · Especificación: `SPEC.md`
 - [x] Formulario: 5 errores accesibles en envío vacío, foco en el primer campo inválido, mensaje de éxito en envío válido y **0 peticiones de red**.
 - [x] axe-core 4.13 (WCAG 2.0/2.1/2.2 A+AA): 0 violaciones tras ajustar `--color-accent-dark` a `#96520a` y el eyebrow de la sección oscura.
 - [x] Consola del navegador sin errores.
+
+## Correcciones de la revisión independiente
+
+- [x] Eliminado `<link rel="canonical">` que apuntaba a `localhost` al no existir dominio de despliegue (`src/layouts/BaseLayout.astro`).
+- [x] Indicador de foco ámbar oscuro (`#96520a`) en fondos claros y ámbar (`#e0902c`) en cabecera/hero/footer oscuros: ≥ 3:1 contra el fondo adyacente (WCAG 2.2 SC 1.4.11).
+- [x] Todo el texto visible migrado a `site.ts` (`copy`) para cumplir el contrato de centralización del contenido.
+- [x] Validación de teléfono corregida: exige 9 dígitos reales, no 9 caracteres de formato.
+- [x] `tabindex="-1"` en `<main id="contenido">` para fiabilidad del skip link en Safari.
+- [x] CSS muerto eliminado (`.button--outline`, `.sr-only`).
+- [x] Verificación final repetida: `pnpm check` / `pnpm build` limpios, axe-core 0 violaciones, 0 peticiones de red y foco con los colores esperados.
+
 - [ ] Auditoría con lector de pantalla real (VoiceOver/NVDA): **no ejecutada** en este entorno; queda como verificación manual pendiente para el revisor.

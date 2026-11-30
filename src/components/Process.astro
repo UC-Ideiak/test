@@ -2,17 +2,12 @@
 import { Image } from 'astro:assets';
 import processImage from '../assets/proceso-detalle.webp';
 import SectionHeading from './SectionHeading.astro';
-import { processImageAlt, processSteps } from '../data/site';
+import { copy, processImageAlt, processSteps } from '../data/site';
 ---
 
 <section class="section process" id="proceso">
   <div class="container">
-    <SectionHeading
-      eyebrow="Cómo trabajamos"
-      title="Del primer aviso a la garantía, sin atajos."
-      description="Un proceso corto y verificable. Sabes qué ocurre en cada momento y quién lo ejecuta."
-      onDark
-    />
+    <SectionHeading {...copy.process} onDark />
 
     <div class="process__grid">
       <ol class="process__list">
@@ -39,7 +34,7 @@ import { processImageAlt, processSteps } from '../data/site';
           class="process__image"
           loading="lazy"
         />
-        <p class="process__caption">Cada intervención queda documentada antes y después.</p>
+        <p class="process__caption">{copy.process.caption}</p>
       </div>
     </div>
   </div>

@@ -1,28 +1,28 @@
 ---
 import SectionHeading from './SectionHeading.astro';
-import { site } from '../data/site';
+import { copy, site } from '../data/site';
 ---
 
 <section class="section contact" id="contacto">
   <div class="container contact__grid">
     <div class="contact__info">
       <SectionHeading
-        eyebrow="Contacto"
-        title="Cuéntanos qué problema tienes."
-        description="Cuanto más concretos seamos al principio, más ajustada será la propuesta. Nos comprometemos a responder en menos de 24 horas laborables."
+        eyebrow={copy.contact.eyebrow}
+        title={copy.contact.title}
+        description={copy.contact.description}
       />
 
       <dl class="contact__details">
         <div>
-          <dt>Teléfono</dt>
+          <dt>{copy.contact.detailLabels.phone}</dt>
           <dd><a href={site.phoneHref}>{site.phone}</a></dd>
         </div>
         <div>
-          <dt>Correo</dt>
+          <dt>{copy.contact.detailLabels.email}</dt>
           <dd><a href={site.emailHref}>{site.email}</a></dd>
         </div>
         <div>
-          <dt>Zona y horario</dt>
+          <dt>{copy.contact.detailLabels.address}</dt>
           <dd>{site.address}<br />{site.hours}</dd>
         </div>
       </dl>
@@ -32,7 +32,7 @@ import { site } from '../data/site';
 
     <form class="contact__form" novalidate>
       <div class="field">
-        <label for="nombre">Nombre y apellidos</label>
+        <label for="nombre">{copy.contact.labels.nombre}</label>
         <input
           id="nombre"
           name="nombre"
@@ -47,21 +47,22 @@ import { site } from '../data/site';
 
       <div class="field-row">
         <div class="field">
-          <label for="telefono">Teléfono</label>
+          <label for="telefono">{copy.contact.labels.telefono}</label>
           <input
             id="telefono"
             name="telefono"
             type="tel"
             autocomplete="tel"
             inputmode="tel"
-            pattern="[0-9 +()]{9,20}"
+            maxlength="20"
+            pattern="(?:\D*\d){9,}\D*"
             required
             aria-describedby="telefono-error"
           />
           <p class="field__error" id="telefono-error" aria-live="polite"></p>
         </div>
         <div class="field">
-          <label for="email">Correo electrónico</label>
+          <label for="email">{copy.contact.labels.email}</label>
           <input
             id="email"
             name="email"
@@ -75,19 +76,18 @@ import { site } from '../data/site';
       </div>
 
       <div class="field">
-        <label for="trabajo">Tipo de trabajo</label>
+        <label for="trabajo">{copy.contact.labels.trabajo}</label>
         <select id="trabajo" name="trabajo" required aria-describedby="trabajo-error">
-          <option value="">Selecciona una opción</option>
-          <option value="impermeabilizacion">Impermeabilización</option>
-          <option value="rehabilitacion">Rehabilitación</option>
-          <option value="reformas">Reforma integral</option>
-          <option value="otro">No lo tengo claro</option>
+          <option value="">{copy.contact.selectPlaceholder}</option>
+          {copy.contact.workTypes.map((work) => (
+            <option value={work.value}>{work.label}</option>
+          ))}
         </select>
         <p class="field__error" id="trabajo-error" aria-live="polite"></p>
       </div>
 
       <div class="field">
-        <label for="mensaje">Detalles del problema</label>
+        <label for="mensaje">{copy.contact.labels.mensaje}</label>
         <textarea
           id="mensaje"
           name="mensaje"
@@ -99,13 +99,15 @@ import { site } from '../data/site';
         <p class="field__error" id="mensaje-error" aria-live="polite"></p>
       </div>
 
-      <button class="button button--accent" type="submit">Enviar solicitud</button>
+      <button class="button button--accent" type="submit">{copy.contact.submit}</button>
       <p class="form-status" role="status" hidden></p>
     </form>
   </div>
 </section>
 
 <script>
+  import { copy } from '../data/site';
+
   const form = document.querySelector<HTMLFormElement>('.contact__form');
 
   if (form) {
@@ -116,13 +118,7 @@ import { site } from '../data/site';
       ),
     );
 
-    const messages: Record<string, string> = {
-      nombre: 'Escribe tu nombre y apellidos (al menos 2 caracteres).',
-      telefono: 'Escribe un teléfono válido con al menos 9 dígitos.',
-      email: 'Escribe un correo electrónico válido.',
-      trabajo: 'Selecciona el tipo de trabajo.',
-      mensaje: 'Cuéntanos un poco más (al menos 10 caracteres).',
-    };
+    const messages: Record<string, string> = { ...copy.contact.errors };
 
     const setError = (control: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, message: string) => {
       const error = document.getElementById(`${control.id}-error`);
@@ -162,8 +158,7 @@ import { site } from '../data/site';
 
       if (status) {
         status.hidden = false;
-        status.textContent =
-          'Solicitud registrada. Te contactaremos en menos de 24 horas laborables.';
+        status.textContent = copy.contact.success;
       }
 
       form.reset();

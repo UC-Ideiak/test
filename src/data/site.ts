@@ -40,6 +40,63 @@ export const navItems: NavItem[] = [
   { label: 'Contacto', href: '#contacto' },
 ];
 
+export const copy = {
+  hero: {
+    eyebrow: 'Impermeabilización · Rehabilitación · Reformas',
+    facts: ['Diagnóstico sin compromiso', 'Equipos propios', 'Garantía por escrito'],
+    caption: 'Cubiertas y fachadas · Madrid y alrededores',
+    imageAlt: 'Operario trabajando con una herramienta eléctrica en una cubierta plana',
+  },
+  services: {
+    eyebrow: 'Qué hacemos',
+    title: 'Tres oficios, una misma disciplina.',
+    description:
+      'Cada problema tiene una solución técnica distinta. Empezamos por entenderlo y terminamos con un trabajo que se puede revisar.',
+  },
+  process: {
+    eyebrow: 'Cómo trabajamos',
+    title: 'Del primer aviso a la garantía, sin atajos.',
+    description:
+      'Un proceso corto y verificable. Sabes qué ocurre en cada momento y quién lo ejecuta.',
+    caption: 'Cada intervención queda documentada antes y después.',
+  },
+  contact: {
+    eyebrow: 'Contacto',
+    title: 'Cuéntanos qué problema tienes.',
+    description:
+      'Cuanto más concretos seamos al principio, más ajustada será la propuesta. Nos comprometemos a responder en menos de 24 horas laborables.',
+    detailLabels: { phone: 'Teléfono', email: 'Correo', address: 'Zona y horario' },
+    labels: {
+      nombre: 'Nombre y apellidos',
+      telefono: 'Teléfono',
+      email: 'Correo electrónico',
+      trabajo: 'Tipo de trabajo',
+      mensaje: 'Detalles del problema',
+    },
+    workTypes: [
+      { value: 'impermeabilizacion', label: 'Impermeabilización' },
+      { value: 'rehabilitacion', label: 'Rehabilitación' },
+      { value: 'reformas', label: 'Reforma integral' },
+      { value: 'otro', label: 'No lo tengo claro' },
+    ],
+    selectPlaceholder: 'Selecciona una opción',
+    submit: 'Enviar solicitud',
+    success: 'Solicitud registrada. Te contactaremos en menos de 24 horas laborables.',
+    errors: {
+      nombre: 'Escribe tu nombre y apellidos (al menos 2 caracteres).',
+      telefono: 'Escribe un teléfono válido con al menos 9 dígitos.',
+      email: 'Escribe un correo electrónico válido.',
+      trabajo: 'Selecciona el tipo de trabajo.',
+      mensaje: 'Cuéntanos un poco más (al menos 10 caracteres).',
+    },
+  },
+  footer: {
+    description: 'Impermeabilización, rehabilitación y reformas.',
+    backToTop: 'Volver arriba ↑',
+    photoCredit: 'Fotografías:',
+  },
+} as const;
+
 export const services: Service[] = [
   {
     id: 'impermeabilizacion',

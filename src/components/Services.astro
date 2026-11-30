@@ -4,7 +4,7 @@ import impermeabilizacionImage from '../assets/service-impermeabilizacion.webp';
 import rehabilitacionImage from '../assets/service-rehabilitacion.webp';
 import reformasImage from '../assets/service-reformas.webp';
 import SectionHeading from './SectionHeading.astro';
-import { services } from '../data/site';
+import { copy, services } from '../data/site';
 
 const images: Record<string, ImageMetadata> = {
   impermeabilizacion: impermeabilizacionImage,
@@ -15,11 +15,7 @@ const images: Record<string, ImageMetadata> = {
 
 <section class="section services" id="servicios">
   <div class="container">
-    <SectionHeading
-      eyebrow="Qué hacemos"
-      title="Tres oficios, una misma disciplina."
-      description="Cada problema tiene una solución técnica distinta. Empezamos por entenderlo y terminamos con un trabajo que se puede revisar."
-    />
+    <SectionHeading {...copy.services} />
 
     <ul class="services__grid" role="list">
       {

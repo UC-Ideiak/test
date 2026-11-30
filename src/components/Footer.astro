@@ -1,12 +1,12 @@
 ---
-import { navItems, site } from '../data/site';
+import { copy, navItems, site } from '../data/site';
 ---
 
 <footer class="site-footer">
   <div class="container site-footer__inner">
     <div class="site-footer__brand">
       <strong>{site.name}</strong>
-      <p>Impermeabilización, rehabilitación y reformas.</p>
+      <p>{copy.footer.description}</p>
     </div>
 
     <nav aria-label="Enlaces del pie">
@@ -22,14 +22,14 @@ import { navItems, site } from '../data/site';
     <div class="site-footer__meta">
       <p>{site.demoNote}</p>
       <p>
-        Fotografías:
+        {copy.footer.photoCredit}
         <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>
       </p>
     </div>
   </div>
 
   <div class="container site-footer__bottom">
-    <a href="#inicio">Volver arriba ↑</a>
+    <a href="#inicio">{copy.footer.backToTop}</a>
   </div>
 </footer>
 
@@ -39,6 +39,10 @@ import { navItems, site } from '../data/site';
     color: var(--color-white);
     border-top: 3px solid var(--color-accent);
     font-size: 0.875rem;
+  }
+
+  .site-footer :focus-visible {
+    outline-color: var(--color-accent);
   }
 
   .site-footer__inner {

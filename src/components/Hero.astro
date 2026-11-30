@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import heroImage from '../assets/hero-obra.webp';
-import { site } from '../data/site';
+import { copy, site } from '../data/site';
 ---
 
 <section class="hero" id="inicio">
   <div class="container hero__grid">
     <div class="hero__content">
-      <span class="eyebrow eyebrow--on-dark">Impermeabilización · Rehabilitación · Reformas</span>
+      <span class="eyebrow eyebrow--on-dark">{copy.hero.eyebrow}</span>
       <h1 class="display">{site.claim}</h1>
       <p class="hero__lead">{site.description}</p>
 
@@ -17,23 +17,21 @@ import { site } from '../data/site';
       </div>
 
       <ul class="hero__facts">
-        <li>Diagnóstico sin compromiso</li>
-        <li>Equipos propios</li>
-        <li>Garantía por escrito</li>
+        {copy.hero.facts.map((fact) => <li>{fact}</li>)}
       </ul>
     </div>
 
     <div class="hero__media">
       <Image
         src={heroImage}
-        alt="Operario trabajando con una herramienta eléctrica en una cubierta plana"
+        alt={copy.hero.imageAlt}
         widths={[640, 1000, 1600]}
         sizes="(min-width: 64rem) 52vw, 100vw"
         class="hero__image"
         loading="eager"
         fetchpriority="high"
       />
-      <p class="hero__caption">Cubiertas y fachadas · Madrid y alrededores</p>
+      <p class="hero__caption">{copy.hero.caption}</p>
     </div>
   </div>
 </section>
@@ -43,6 +41,10 @@ import { site } from '../data/site';
     background: var(--color-ink);
     color: var(--color-white);
     padding-block: clamp(var(--space-8), 7vw, var(--space-10));
+  }
+
+  .hero :focus-visible {
+    outline-color: var(--color-accent);
   }
 
   .hero__grid {
