@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import processImage from '../assets/proceso-detalle.webp';
+import SectionHeading from './SectionHeading.astro';
+import { processImageAlt, processSteps } from '../data/site';
+---
+
+<section class="section process" id="proceso">
+  <div class="container">
+    <SectionHeading
+      eyebrow="Cómo trabajamos"
+      title="Del primer aviso a la garantía, sin atajos."
+      description="Un proceso corto y verificable. Sabes qué ocurre en cada momento y quién lo ejecuta."
+      onDark
+    />
+
+    <div class="process__grid">
+      <ol class="process__list">
+        {
+          processSteps.map((step, index) => (
+            <li class="step">
+              <span class="step__number" aria-hidden="true">{index + 1}</span>
+              <div class="step__content">
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </div>
+              <span class="step__meta">{step.meta}</span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="process__media">
+        <Image
+          src={processImage}
+          alt={processImageAlt}
+          widths={[400, 700]}
+          sizes="(min-width: 64rem) 32vw, 100vw"
+          class="process__image"
+          loading="lazy"
+        />
+        <p class="process__caption">Cada intervención queda documentada antes y después.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process {
+    background: var(--color-ink-soft);
+    color: var(--color-white);
+  }
+
+  .process__grid {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .process__list {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .process__list::before {
+    position: absolute;
+    top: 1.25rem;
+    bottom: 3rem;
+    left: 1.25rem;
+    width: 2px;
+    background: var(--color-concrete);
+    content: '';
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: var(--space-4);
+    padding-bottom: var(--space-6);
+  }
+
+  .step:last-child {
+    padding-bottom: 0;
+  }
+
+  .step__number {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--color-ink-soft);
+    border: 2px solid var(--color-accent);
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: 1.375rem;
+  }
+
+  .step__content p {
+    margin-top: var(--space-2);
+    max-width: 36rem;
+    color: #c3d0d3;
+    font-size: 0.9375rem;
+  }
+
+  .step__meta {
+    grid-column: 2;
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .process__media {
+    border-top: 4px solid var(--color-accent);
+  }
+
+  .process__image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    filter: saturate(0.65) contrast(1.05);
+  }
+
+  .process__caption {
+    padding: var(--space-3) var(--space-4);
+    color: #b9c6ca;
+    font-size: 0.8125rem;
+  }
+
+  @media (min-width: 64rem) {
+    .process__grid {
+      grid-template-columns: 1.35fr 0.65fr;
+      align-items: start;
+    }
+  }
+</style>

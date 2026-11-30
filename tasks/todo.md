@@ -31,7 +31,7 @@ Plan técnico: `tasks/plan.md` · Especificación: `SPEC.md`
   - Verify: `pnpm check`, `pnpm build`, rejilla revisada a 320/768/1024 px.
   - Files: `src/components/SectionHeading.astro`, `src/components/Services.astro`, `src/pages/index.astro`, `src/assets/service-*.webp` (3).
 
-- [ ] **Task 5 — Proceso de trabajo**
+- [x] **Task 5 — Proceso de trabajo**
   - Acceptance: 4–5 pasos numerados desde `site.ts` en `<ol>`, con línea conectora y estilo coherente.
   - Verify: `pnpm check`, `pnpm build`, lectura correcta en móvil.
   - Files: `src/components/Process.astro`, `src/pages/index.astro`, `src/assets/proceso-detalle.webp`.

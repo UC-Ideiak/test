@@ -3,12 +3,13 @@ interface Props {
   eyebrow: string;
   title: string;
   description?: string;
+  onDark?: boolean;
 }
 
-const { eyebrow, title, description } = Astro.props;
+const { eyebrow, title, description, onDark = false } = Astro.props;
 ---
 
-<div class="section-heading">
+<div class:list={['section-heading', { 'section-heading--on-dark': onDark }]}>
   <span class="eyebrow">{eyebrow}</span>
   <h2>{title}</h2>
   {description && <p>{description}</p>}
@@ -37,5 +38,13 @@ const { eyebrow, title, description } = Astro.props;
     margin-top: var(--space-4);
     color: var(--color-text-muted);
     font-size: 1.0625rem;
+  }
+
+  .section-heading--on-dark h2 {
+    color: var(--color-white);
+  }
+
+  .section-heading--on-dark p {
+    color: #c3d0d3;
   }
 </style>
