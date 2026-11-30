@@ -48,12 +48,23 @@ Plan técnico: `tasks/plan.md` · Especificación: `SPEC.md`
   - Verify: `pnpm check`, `pnpm build`, probar envío inválido/válido con DevTools (Network sin peticiones).
   - Files: `src/components/Contact.astro`, `src/components/Footer.astro`, `src/pages/index.astro`.
 
-- [ ] **Task 7 — Accesibilidad y responsive final**
+- [x] **Task 7 — Accesibilidad y responsive final**
   - Acceptance: encabezados ordenados, alt text, etiquetas, contraste ≥ 4.5:1, foco visible, teclado completo, sin overflow a 320/768/1024/1440 px, imágenes con espacio reservado.
   - Verify: `pnpm check`, `pnpm build`, revisión con la checklist de accesibilidad disponible.
   - Files: ajustes puntuales en `src/styles/global.css` y componentes afectados (≤ 5).
 
 ## Checkpoint: Complete
 
-- [ ] Todos los criterios de éxito de `SPEC.md` verificados.
-- [ ] Build final correcto y listo para revisión.
+- [x] Todos los criterios de éxito de `SPEC.md` verificados.
+- [x] Build final correcto y listo para revisión.
+
+## Resultado de la verificación en navegador (Task 7)
+
+- [x] `pnpm check` y `pnpm build` sin errores.
+- [x] Sin desbordamiento horizontal a 320 / 768 / 1024 / 1440 px (320 px corregido con `minmax(0, 1fr)` y `overflow-wrap: anywhere`).
+- [x] Un único `h1`; jerarquía `h1 → h2 → h3`; anclas sin destinos rotos; imágenes con `alt` y visibles sin errores de carga.
+- [x] Menú móvil: `aria-expanded` y visibilidad correctos; Escape cierra y devuelve el foco al botón.
+- [x] Formulario: 5 errores accesibles en envío vacío, foco en el primer campo inválido, mensaje de éxito en envío válido y **0 peticiones de red**.
+- [x] axe-core 4.13 (WCAG 2.0/2.1/2.2 A+AA): 0 violaciones tras ajustar `--color-accent-dark` a `#96520a` y el eyebrow de la sección oscura.
+- [x] Consola del navegador sin errores.
+- [ ] Auditoría con lector de pantalla real (VoiceOver/NVDA): **no ejecutada** en este entorno; queda como verificación manual pendiente para el revisor.

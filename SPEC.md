@@ -20,6 +20,7 @@ No se incluyen galería de proyectos, testimonios ni FAQ en esta versión (ver *
 - Astro `^7.4.2` (existing), TypeScript `^6.0.3` (existing), `@astrojs/check` `^0.9.12` (existing).
 - CSS vanilla con custom properties; sin Tailwind ni librerías de estilos.
 - `astro:assets` para imágenes locales optimizadas (incluido en Astro, sin integraciones nuevas).
+- El generador de imágenes del entorno no estaba disponible (`Invalid credential`), así que se usan fotografías de Unsplash descargadas y guardadas en `src/assets/`; sin URLs remotas en producción y con atribución en el footer.
 - Sin gestor de estado, sin backend, sin dependencias nuevas.
 
 ## Commands
@@ -42,7 +43,7 @@ tasks/
 public/
   favicon.svg               # icono vectorial propio
 src/
-  assets/                   # imágenes generadas, guardadas en el repo
+  assets/                   # fotografías locales optimizadas (Unsplash), guardadas en el repo
     hero-obra.webp
     service-impermeabilizacion.webp
     service-rehabilitacion.webp

@@ -93,7 +93,7 @@ Orden de construcción: `global.css` → `site.ts` → `BaseLayout` → seccione
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|
-| Las imágenes generadas no encajan en el estilo industrial | Med | Generarlas todas con una misma descripción de paleta y encuadre; recortar/decolorar con CSS para uniformar. |
+| Las fotografías de stock descargadas no encajan en el estilo industrial | Med | Elegir imágenes con descripción coherente, recortarlas a un formato común y decolorarlas con CSS para uniformar. |
 | Astro 7 / `astro:assets` con API distinta a la esperada | Med | Verificar la API con `pnpm check` en cuanto se introduzca la primera imagen (Task 3) y ajustar antes de replicar al resto. |
 | Menú móvil con overflow o foco perdido | Med | Usar `hidden`/`aria-expanded`, probar a 320 px y con Tab/Escape desde la primera implementación. |
 | Formulario accesible solo en apariencia | High | Usar etiquetas reales, `aria-describedby`, `aria-invalid` y `role="status"`; confirmar que no se envía nada por red. |
@@ -101,7 +101,7 @@ Orden de construcción: `global.css` → `site.ts` → `BaseLayout` → seccione
 
 ## Parallelization Opportunities
 
-- Las cinco imágenes se pueden generar en paralelo mientras se escriben `global.css` y `site.ts`.
+- Las cinco fotografías se pueden descargar en paralelo mientras se escriben `global.css` y `site.ts`.
 - Los componentes de sección son independientes entre sí **después** de que existan tokens y datos; se construyen en orden para mantener coherencia visual.
 - La revisión de accesibilidad puede ejecutarse en paralelo con el build final.
 
