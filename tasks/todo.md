@@ -82,10 +82,12 @@ Plan técnico: `tasks/plan.md` · Especificación: `SPEC.md`
 
 ## Publicación (GitHub Pages)
 
-- [x] `astro.config.mjs` con `site: https://uc-ideiak.github.io` y `base: /test` para la subruta de Pages.
+- [x] `astro.config.mjs` con `site: https://www.ucideiak.com` y `base: /test` para la subruta de Pages (la URL `uc-ideiak.github.io/test/` redirige al dominio propio).
 - [x] Favicon y rutas de assets bajo `/test/`; verificado con preview en `http://127.0.0.1:4322/test/`.
 - [x] `.github/workflows/deploy.yml` con la acción oficial de Astro y `actions/deploy-pages`.
 - [x] `.github/workflows/ci.yml` con `pnpm check` y `pnpm build`.
 - [x] `README.md` con requisitos, comandos y despliegue.
 - [x] Verificación en navegador bajo `/test/`: sin overflow, imágenes y favicon cargados, menú y formulario correctos, 0 peticiones de red y 0 violaciones de axe-core.
-- [ ] Cambiar la visibilidad del repositorio `UC-Ideiak/test` a pública (Pages no funciona en repos privados con GitHub Free). **Acción manual del propietario desde GitHub Settings.**
+- [x] Repositorio `UC-Ideiak/test` hecho público y Pages habilitado con Source = GitHub Actions (acciones manuales del propietario).
+- [x] Deploy verificado: workflow `Deploy to GitHub Pages` en verde y sitio en vivo con HTTP 200 en `https://www.ucideiak.com/test/`.
+- [x] Verificación en la URL pública: sin overflow a 320/768/1024/1440, sin anclas ni imágenes rotas, consola sin errores, menú y formulario correctos, 0 peticiones de red y 0 violaciones de axe-core.

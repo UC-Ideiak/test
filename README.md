@@ -27,11 +27,11 @@ pnpm preview    # sirve dist/ localmente
 
 ## Despliegue
 
-Publicado con GitHub Pages en **https://uc-ideiak.github.io/test/**.
+Publicado con GitHub Pages en **https://www.ucideiak.com/test/** (la URL `https://uc-ideiak.github.io/test/` redirige a ella por el dominio personalizado configurado en la cuenta).
 
-- `astro.config.mjs` define `site` y `base: '/test'` porque Pages sirve los proyectos en una subruta. Las rutas internas y el favicon respetan ese prefijo.
+- `astro.config.mjs` define `site: https://www.ucideiak.com` y `base: '/test'` porque Pages sirve los proyectos en una subruta. Las rutas internas y el favicon respetan ese prefijo.
 - `.github/workflows/deploy.yml` compila y despliega en cada push a `main` mediante la acción oficial de Astro y `actions/deploy-pages`.
 - `.github/workflows/ci.yml` ejecuta `pnpm check` y `pnpm build` en pull requests y pushes a `main`.
 - El repositorio debe ser **público** para usar Pages con GitHub Free. GitHub publica el sitio en internet aunque el repositorio sea privado si el plan lo permite.
 
-Para desplegar en otro dominio, cambia `site` en `astro.config.mjs` y ajusta `base` si la raíz del sitio deja de ser `/test/`.
+Para desplegar en otro dominio, cambia `site` en `astro.config.mjs` y ajusta `base` si la raíz del sitio deja de ser `/test/`. Para publicar en la raíz de un dominio propio, usa un repo `<owner>.github.io` y elimina `base`.
