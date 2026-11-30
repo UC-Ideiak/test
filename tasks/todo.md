@@ -38,12 +38,12 @@ Plan técnico: `tasks/plan.md` · Especificación: `SPEC.md`
 
 ## Checkpoint: Core Sections
 
-- [ ] Hero + servicios + proceso visibles y navegables.
-- [ ] Sin desbordamiento horizontal a 320/768/1024 px.
+- [x] Hero + servicios + proceso visibles y navegables.
+- [ ] Sin desbordamiento horizontal a 320/768/1024 px (pendiente de verificación en navegador).
 
 ## Phase 3: Capture and Polish
 
-- [ ] **Task 6 — Contacto y footer**
+- [x] **Task 6 — Contacto y footer**
   - Acceptance: datos ficticios y formulario con validación accesible (`aria-describedby`, `aria-invalid`), confirmación `role="status"`, `:focus-visible` y sin peticiones de red; footer con ancla de volver arriba.
   - Verify: `pnpm check`, `pnpm build`, probar envío inválido/válido con DevTools (Network sin peticiones).
   - Files: `src/components/Contact.astro`, `src/components/Footer.astro`, `src/pages/index.astro`.

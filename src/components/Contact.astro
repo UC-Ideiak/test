@@ -1,0 +1,309 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { site } from '../data/site';
+---
+
+<section class="section contact" id="contacto">
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <SectionHeading
+        eyebrow="Contacto"
+        title="Cuéntanos qué problema tienes."
+        description="Cuanto más concretos seamos al principio, más ajustada será la propuesta. Nos comprometemos a responder en menos de 24 horas laborables."
+      />
+
+      <dl class="contact__details">
+        <div>
+          <dt>Teléfono</dt>
+          <dd><a href={site.phoneHref}>{site.phone}</a></dd>
+        </div>
+        <div>
+          <dt>Correo</dt>
+          <dd><a href={site.emailHref}>{site.email}</a></dd>
+        </div>
+        <div>
+          <dt>Zona y horario</dt>
+          <dd>{site.address}<br />{site.hours}</dd>
+        </div>
+      </dl>
+
+      <p class="contact__note">{site.demoNote}</p>
+    </div>
+
+    <form class="contact__form" novalidate>
+      <div class="field">
+        <label for="nombre">Nombre y apellidos</label>
+        <input
+          id="nombre"
+          name="nombre"
+          type="text"
+          autocomplete="name"
+          minlength="2"
+          required
+          aria-describedby="nombre-error"
+        />
+        <p class="field__error" id="nombre-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="telefono">Teléfono</label>
+          <input
+            id="telefono"
+            name="telefono"
+            type="tel"
+            autocomplete="tel"
+            inputmode="tel"
+            pattern="[0-9 +()]{9,20}"
+            required
+            aria-describedby="telefono-error"
+          />
+          <p class="field__error" id="telefono-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            aria-describedby="email-error"
+          />
+          <p class="field__error" id="email-error" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="trabajo">Tipo de trabajo</label>
+        <select id="trabajo" name="trabajo" required aria-describedby="trabajo-error">
+          <option value="">Selecciona una opción</option>
+          <option value="impermeabilizacion">Impermeabilización</option>
+          <option value="rehabilitacion">Rehabilitación</option>
+          <option value="reformas">Reforma integral</option>
+          <option value="otro">No lo tengo claro</option>
+        </select>
+        <p class="field__error" id="trabajo-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="mensaje">Detalles del problema</label>
+        <textarea
+          id="mensaje"
+          name="mensaje"
+          rows="5"
+          minlength="10"
+          required
+          aria-describedby="mensaje-error"
+        ></textarea>
+        <p class="field__error" id="mensaje-error" aria-live="polite"></p>
+      </div>
+
+      <button class="button button--accent" type="submit">Enviar solicitud</button>
+      <p class="form-status" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.contact__form');
+
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.form-status');
+    const controls = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+        'input, select, textarea',
+      ),
+    );
+
+    const messages: Record<string, string> = {
+      nombre: 'Escribe tu nombre y apellidos (al menos 2 caracteres).',
+      telefono: 'Escribe un teléfono válido con al menos 9 dígitos.',
+      email: 'Escribe un correo electrónico válido.',
+      trabajo: 'Selecciona el tipo de trabajo.',
+      mensaje: 'Cuéntanos un poco más (al menos 10 caracteres).',
+    };
+
+    const setError = (control: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, message: string) => {
+      const error = document.getElementById(`${control.id}-error`);
+      control.setAttribute('aria-invalid', String(message.length > 0));
+      if (error) error.textContent = message;
+    };
+
+    controls.forEach((control) => {
+      const clearOnInput = () => {
+        if (control.getAttribute('aria-invalid') === 'true') setError(control, '');
+      };
+      control.addEventListener('input', clearOnInput);
+      control.addEventListener('change', clearOnInput);
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      controls.forEach((control) => {
+        const valid = control.checkValidity() && control.value.trim().length > 0;
+        setError(control, valid ? '' : (messages[control.id] ?? 'Revisa este campo.'));
+      });
+
+      if (status) {
+        status.hidden = true;
+        status.textContent = '';
+      }
+
+      const firstInvalid = controls.find(
+        (control) => control.getAttribute('aria-invalid') === 'true',
+      );
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      if (status) {
+        status.textContent =
+          'Solicitud registrada. Te contactaremos en menos de 24 horas laborables.';
+        status.hidden = false;
+      }
+
+      form.reset();
+      controls.forEach((control) => setError(control, ''));
+    });
+  }
+</script>
+
+<style>
+  .contact__grid {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .contact__details {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+  }
+
+  .contact__details div {
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--color-accent);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: var(--space-1) 0 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  dd a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  dd a:hover {
+    color: var(--color-accent-dark);
+  }
+
+  .contact__note {
+    margin-top: var(--space-7);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+  }
+
+  .contact__form {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-6) var(--space-5);
+    background: var(--color-white);
+    border-top: 4px solid var(--color-ink);
+  }
+
+  .field-row {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    margin-bottom: var(--space-2);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: var(--space-3);
+    background: var(--color-white);
+    color: var(--color-text);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input:hover,
+  select:hover,
+  textarea:hover {
+    border-color: var(--color-concrete);
+  }
+
+  input[aria-invalid='true'],
+  select[aria-invalid='true'],
+  textarea[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+
+  .field__error {
+    min-height: 1.25rem;
+    margin-top: var(--space-1);
+    color: var(--color-danger);
+    font-size: 0.8125rem;
+  }
+
+  .form-status {
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-ink);
+    color: var(--color-white);
+    border-left: 4px solid var(--color-accent);
+    font-weight: 600;
+  }
+
+  .form-status[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .field-row {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .contact__grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+
+    .contact__form {
+      padding: var(--space-7);
+    }
+  }
+</style>
