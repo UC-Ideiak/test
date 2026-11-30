@@ -161,9 +161,9 @@ import { site } from '../data/site';
       }
 
       if (status) {
+        status.hidden = false;
         status.textContent =
           'Solicitud registrada. Te contactaremos en menos de 24 horas laborables.';
-        status.hidden = false;
       }
 
       form.reset();
