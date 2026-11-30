@@ -1,0 +1,59 @@
+# Tasks: Landing de IMPERIA — V1
+
+Plan técnico: `tasks/plan.md` · Especificación: `SPEC.md`
+
+## Phase 1: Foundation
+
+- [ ] **Task 1 — Tokens de diseño, reset y layout base**
+  - Acceptance: `global.css` con paleta petróleo/hormigón/ámbar y escala de espaciado; `BaseLayout.astro` con `lang="es"`, meta description, viewport, skip link y estilos globales; `index.astro` usa el layout; `favicon.svg` propio.
+  - Verify: `pnpm check` y `pnpm build` sin errores; la página raíz renderiza.
+  - Files: `src/styles/global.css`, `src/layouts/BaseLayout.astro`, `src/pages/index.astro`, `public/favicon.svg`.
+
+- [ ] **Task 2 — Modelo de contenido**
+  - Acceptance: `site.ts` exporta identidad ficticia, 3 servicios, 4–5 pasos del proceso y contacto, con tipos TS; textos realistas en español.
+  - Verify: `pnpm check`.
+  - Files: `src/data/site.ts`.
+
+## Checkpoint: Foundation
+
+- [ ] `pnpm check` y `pnpm build` limpios.
+- [ ] Base lista antes de añadir secciones.
+
+## Phase 2: Core Sections
+
+- [ ] **Task 3 — Header y hero**
+  - Acceptance: anclas a las 4 secciones; menú móvil con `aria-expanded`/`aria-controls` y cierre con Escape; hero con un único `<h1>`, dos CTA y foto local con `alt`.
+  - Verify: `pnpm check`, `pnpm build`, revisión a 320 px sin overflow y con teclado.
+  - Files: `src/components/Header.astro`, `src/components/Hero.astro`, `src/pages/index.astro`, `src/assets/hero-obra.webp`.
+
+- [ ] **Task 4 — Servicios**
+  - Acceptance: `SectionHeading.astro` reutilizable; 3 servicios desde `site.ts` con `<h3>`, descripción, beneficios e imagen local optimizada.
+  - Verify: `pnpm check`, `pnpm build`, rejilla revisada a 320/768/1024 px.
+  - Files: `src/components/SectionHeading.astro`, `src/components/Services.astro`, `src/pages/index.astro`, `src/assets/service-*.webp` (3).
+
+- [ ] **Task 5 — Proceso de trabajo**
+  - Acceptance: 4–5 pasos numerados desde `site.ts` en `<ol>`, con línea conectora y estilo coherente.
+  - Verify: `pnpm check`, `pnpm build`, lectura correcta en móvil.
+  - Files: `src/components/Process.astro`, `src/pages/index.astro`, `src/assets/proceso-detalle.webp`.
+
+## Checkpoint: Core Sections
+
+- [ ] Hero + servicios + proceso visibles y navegables.
+- [ ] Sin desbordamiento horizontal a 320/768/1024 px.
+
+## Phase 3: Capture and Polish
+
+- [ ] **Task 6 — Contacto y footer**
+  - Acceptance: datos ficticios y formulario con validación accesible (`aria-describedby`, `aria-invalid`), confirmación `role="status"`, `:focus-visible` y sin peticiones de red; footer con ancla de volver arriba.
+  - Verify: `pnpm check`, `pnpm build`, probar envío inválido/válido con DevTools (Network sin peticiones).
+  - Files: `src/components/Contact.astro`, `src/components/Footer.astro`, `src/pages/index.astro`.
+
+- [ ] **Task 7 — Accesibilidad y responsive final**
+  - Acceptance: encabezados ordenados, alt text, etiquetas, contraste ≥ 4.5:1, foco visible, teclado completo, sin overflow a 320/768/1024/1440 px, imágenes con espacio reservado.
+  - Verify: `pnpm check`, `pnpm build`, revisión con la checklist de accesibilidad disponible.
+  - Files: ajustes puntuales en `src/styles/global.css` y componentes afectados (≤ 5).
+
+## Checkpoint: Complete
+
+- [ ] Todos los criterios de éxito de `SPEC.md` verificados.
+- [ ] Build final correcto y listo para revisión.
