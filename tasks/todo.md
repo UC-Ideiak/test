@@ -79,3 +79,13 @@ Plan técnico: `tasks/plan.md` · Especificación: `SPEC.md`
 - [x] Verificación final repetida: `pnpm check` / `pnpm build` limpios, axe-core 0 violaciones, 0 peticiones de red y foco con los colores esperados.
 
 - [ ] Auditoría con lector de pantalla real (VoiceOver/NVDA): **no ejecutada** en este entorno; queda como verificación manual pendiente para el revisor.
+
+## Publicación (GitHub Pages)
+
+- [x] `astro.config.mjs` con `site: https://uc-ideiak.github.io` y `base: /test` para la subruta de Pages.
+- [x] Favicon y rutas de assets bajo `/test/`; verificado con preview en `http://127.0.0.1:4322/test/`.
+- [x] `.github/workflows/deploy.yml` con la acción oficial de Astro y `actions/deploy-pages`.
+- [x] `.github/workflows/ci.yml` con `pnpm check` y `pnpm build`.
+- [x] `README.md` con requisitos, comandos y despliegue.
+- [x] Verificación en navegador bajo `/test/`: sin overflow, imágenes y favicon cargados, menú y formulario correctos, 0 peticiones de red y 0 violaciones de axe-core.
+- [ ] Cambiar la visibilidad del repositorio `UC-Ideiak/test` a pública (Pages no funciona en repos privados con GitHub Free). **Acción manual del propietario desde GitHub Settings.**
