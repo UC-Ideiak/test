@@ -1,13 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import { site } from '../data/site';
 ---
 
 <BaseLayout
-  title="IMPERIA | Impermeabilización, rehabilitación y reformas"
-  description="Especialistas en impermeabilización, rehabilitación y reformas integrales. Diagnóstico honesto, ejecución cuidada y garantía por escrito."
+  title={`${site.name} | Impermeabilización, rehabilitación y reformas`}
+  description={site.description}
 >
-  <main id="contenido" class="container section">
-    <h1 class="display">Obra bien hecha, desde la base.</h1>
-    <p>Impermeabilización, rehabilitación y reformas con garantía por escrito.</p>
+  <Header />
+  <main id="contenido">
+    <Hero />
   </main>
 </BaseLayout>

@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/hero-obra.webp';
+import { site } from '../data/site';
+---
+
+<section class="hero" id="inicio">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <span class="eyebrow eyebrow--on-dark">Impermeabilización · Rehabilitación · Reformas</span>
+      <h1 class="display">{site.claim}</h1>
+      <p class="hero__lead">{site.description}</p>
+
+      <div class="hero__actions">
+        <a class="button button--accent" href="#contacto">{site.ctaPrimary}</a>
+        <a class="button button--ghost" href="#servicios">{site.ctaSecondary}</a>
+      </div>
+
+      <ul class="hero__facts">
+        <li>Diagnóstico sin compromiso</li>
+        <li>Equipos propios</li>
+        <li>Garantía por escrito</li>
+      </ul>
+    </div>
+
+    <div class="hero__media">
+      <Image
+        src={heroImage}
+        alt="Operario trabajando con una herramienta eléctrica en una cubierta plana"
+        widths={[640, 1000, 1600]}
+        sizes="(min-width: 64rem) 52vw, 100vw"
+        class="hero__image"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <p class="hero__caption">Cubiertas y fachadas · Madrid y alrededores</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--color-ink);
+    color: var(--color-white);
+    padding-block: clamp(var(--space-8), 7vw, var(--space-10));
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  .hero__content {
+    max-width: 38rem;
+  }
+
+  .hero h1 {
+    margin-bottom: var(--space-5);
+    text-wrap: balance;
+  }
+
+  .hero__lead {
+    max-width: 34rem;
+    color: #d8e0e2;
+    font-size: clamp(1rem, 2vw, 1.1875rem);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-7);
+  }
+
+  .hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin-top: var(--space-7);
+    padding: var(--space-5) 0 0;
+    list-style: none;
+    border-top: 1px solid var(--color-concrete);
+  }
+
+  .hero__facts li {
+    position: relative;
+    padding-left: var(--space-4);
+    color: #d8e0e2;
+    font-size: 0.875rem;
+  }
+
+  .hero__facts li::before {
+    position: absolute;
+    left: 0;
+    content: '';
+    width: 0.625rem;
+    height: 0.625rem;
+    margin-top: 0.45rem;
+    background: var(--color-accent);
+  }
+
+  .hero__media {
+    border-top: 4px solid var(--color-accent);
+    background: var(--color-ink-soft);
+  }
+
+  .hero__image {
+    width: 100%;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+    filter: saturate(0.7) contrast(1.05);
+  }
+
+  .hero__caption {
+    padding: var(--space-3) var(--space-4);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #b9c6ca;
+  }
+
+  @media (min-width: 64rem) {
+    .hero__grid {
+      grid-template-columns: 1fr 1.05fr;
+      gap: var(--space-9);
+    }
+  }
+</style>

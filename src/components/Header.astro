@@ -1,0 +1,189 @@
+---
+import { navItems, site } from '../data/site';
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="#inicio" aria-label={`${site.name}, volver al inicio`}>
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span>{site.name}</span>
+    </a>
+
+    <nav class="main-nav" id="menu-principal" aria-label="Navegación principal">
+      {
+        navItems.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))
+      }
+    </nav>
+
+    <a class="button button--accent button--small site-header__cta" href="#contacto">
+      {site.ctaPrimary}
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+    >
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const menu = document.querySelector<HTMLElement>('.main-nav');
+
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    window.matchMedia('(min-width: 48rem)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--color-ink);
+    color: var(--color-white);
+    border-bottom: 3px solid var(--color-accent);
+  }
+
+  .site-header__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 4.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+
+  .brand__mark {
+    width: 1rem;
+    height: 1rem;
+    background: var(--color-accent);
+    border: 2px solid var(--color-white);
+  }
+
+  .main-nav {
+    display: none;
+    gap: var(--space-6);
+  }
+
+  .main-nav a {
+    padding-block: var(--space-2);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+
+  .main-nav a:hover {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+
+  .site-header__cta {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    background: transparent;
+    color: var(--color-white);
+    border: 2px solid var(--color-concrete);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+
+  .nav-toggle:hover {
+    border-color: var(--color-accent);
+  }
+
+  .nav-toggle__bars {
+    display: grid;
+    gap: 4px;
+  }
+
+  .nav-toggle__bars span {
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    background: currentColor;
+  }
+
+  @media (max-width: 47.99rem) {
+    .main-nav.is-open {
+      position: absolute;
+      top: 100%;
+      right: calc(var(--space-5) * -1);
+      left: calc(var(--space-5) * -1);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      padding: var(--space-3) var(--space-5) var(--space-5);
+      background: var(--color-ink-soft);
+      border-top: 1px solid var(--color-concrete);
+    }
+
+    .main-nav.is-open a {
+      border-bottom: 1px solid var(--color-concrete);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .main-nav {
+      display: flex;
+    }
+
+    .site-header__cta {
+      display: inline-flex;
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+  }
+</style>

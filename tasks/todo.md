@@ -21,7 +21,7 @@ Plan técnico: `tasks/plan.md` · Especificación: `SPEC.md`
 
 ## Phase 2: Core Sections
 
-- [ ] **Task 3 — Header y hero**
+- [x] **Task 3 — Header y hero**
   - Acceptance: anclas a las 4 secciones; menú móvil con `aria-expanded`/`aria-controls` y cierre con Escape; hero con un único `<h1>`, dos CTA y foto local con `alt`.
   - Verify: `pnpm check`, `pnpm build`, revisión a 320 px sin overflow y con teclado.
   - Files: `src/components/Header.astro`, `src/components/Hero.astro`, `src/pages/index.astro`, `src/assets/hero-obra.webp`.
