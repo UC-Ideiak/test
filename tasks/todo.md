@@ -4,20 +4,20 @@ Plan técnico: `tasks/plan.md` · Especificación: `SPEC.md`
 
 ## Phase 1: Foundation
 
-- [ ] **Task 1 — Tokens de diseño, reset y layout base**
+- [x] **Task 1 — Tokens de diseño, reset y layout base**
   - Acceptance: `global.css` con paleta petróleo/hormigón/ámbar y escala de espaciado; `BaseLayout.astro` con `lang="es"`, meta description, viewport, skip link y estilos globales; `index.astro` usa el layout; `favicon.svg` propio.
   - Verify: `pnpm check` y `pnpm build` sin errores; la página raíz renderiza.
   - Files: `src/styles/global.css`, `src/layouts/BaseLayout.astro`, `src/pages/index.astro`, `public/favicon.svg`.
 
-- [ ] **Task 2 — Modelo de contenido**
+- [x] **Task 2 — Modelo de contenido**
   - Acceptance: `site.ts` exporta identidad ficticia, 3 servicios, 4–5 pasos del proceso y contacto, con tipos TS; textos realistas en español.
   - Verify: `pnpm check`.
   - Files: `src/data/site.ts`.
 
 ## Checkpoint: Foundation
 
-- [ ] `pnpm check` y `pnpm build` limpios.
-- [ ] Base lista antes de añadir secciones.
+- [x] `pnpm check` y `pnpm build` limpios.
+- [x] Base lista antes de añadir secciones.
 
 ## Phase 2: Core Sections
 
