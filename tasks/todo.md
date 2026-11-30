@@ -26,7 +26,7 @@ Plan técnico: `tasks/plan.md` · Especificación: `SPEC.md`
   - Verify: `pnpm check`, `pnpm build`, revisión a 320 px sin overflow y con teclado.
   - Files: `src/components/Header.astro`, `src/components/Hero.astro`, `src/pages/index.astro`, `src/assets/hero-obra.webp`.
 
-- [ ] **Task 4 — Servicios**
+- [x] **Task 4 — Servicios**
   - Acceptance: `SectionHeading.astro` reutilizable; 3 servicios desde `site.ts` con `<h3>`, descripción, beneficios e imagen local optimizada.
   - Verify: `pnpm check`, `pnpm build`, rejilla revisada a 320/768/1024 px.
   - Files: `src/components/SectionHeading.astro`, `src/components/Services.astro`, `src/pages/index.astro`, `src/assets/service-*.webp` (3).

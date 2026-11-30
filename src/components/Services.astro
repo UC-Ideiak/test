@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets';
+import impermeabilizacionImage from '../assets/service-impermeabilizacion.webp';
+import rehabilitacionImage from '../assets/service-rehabilitacion.webp';
+import reformasImage from '../assets/service-reformas.webp';
+import SectionHeading from './SectionHeading.astro';
+import { services } from '../data/site';
+
+const images: Record<string, ImageMetadata> = {
+  impermeabilizacion: impermeabilizacionImage,
+  rehabilitacion: rehabilitacionImage,
+  reformas: reformasImage,
+};
+---
+
+<section class="section services" id="servicios">
+  <div class="container">
+    <SectionHeading
+      eyebrow="Qué hacemos"
+      title="Tres oficios, una misma disciplina."
+      description="Cada problema tiene una solución técnica distinta. Empezamos por entenderlo y terminamos con un trabajo que se puede revisar."
+    />
+
+    <ul class="services__grid" role="list">
+      {
+        services.map((service, index) => (
+          <li class="service">
+            <Image
+              src={images[service.id]}
+              alt={service.imageAlt}
+              widths={[400, 700]}
+              sizes="(min-width: 64rem) 32vw, 100vw"
+              class="service__image"
+              loading="lazy"
+            />
+            <div class="service__body">
+              <span class="service__index" aria-hidden="true">0{index + 1}</span>
+              <h3>{service.title}</h3>
+              <p class="service__kicker">{service.kicker}</p>
+              <p class="service__description">{service.description}</p>
+              <ul class="service__benefits" role="list">
+                {service.benefits.map((benefit) => (
+                  <li>{benefit}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services__grid {
+    display: grid;
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  .service {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface-alt);
+    border-top: 3px solid var(--color-accent);
+  }
+
+  .service__image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    filter: saturate(0.65) contrast(1.05);
+  }
+
+  .service__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: var(--space-5);
+  }
+
+  .service__index {
+    margin-bottom: var(--space-3);
+    color: var(--color-accent-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+
+  h3 {
+    font-size: 1.75rem;
+  }
+
+  .service__kicker {
+    margin-top: var(--space-2);
+    color: var(--color-ink-soft);
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+
+  .service__description {
+    margin-top: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .service__benefits {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    padding: var(--space-4) 0 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .service__benefits li {
+    position: relative;
+    padding-left: var(--space-4);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .service__benefits li::before {
+    position: absolute;
+    top: 0.55rem;
+    left: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--color-accent);
+    content: '';
+  }
+
+  @media (min-width: 64rem) {
+    .services__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+    }
+
+    .service__body {
+      padding: var(--space-6);
+    }
+  }
+</style>

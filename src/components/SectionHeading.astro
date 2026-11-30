@@ -1,0 +1,41 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+}
+
+const { eyebrow, title, description } = Astro.props;
+---
+
+<div class="section-heading">
+  <span class="eyebrow">{eyebrow}</span>
+  <h2>{title}</h2>
+  {description && <p>{description}</p>}
+</div>
+
+<style>
+  .section-heading {
+    max-width: 46rem;
+    margin-bottom: var(--space-8);
+  }
+
+  .section-heading::before {
+    display: block;
+    width: 3rem;
+    height: 3px;
+    margin-bottom: var(--space-4);
+    background: var(--color-accent);
+    content: '';
+  }
+
+  h2 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+  }
+
+  p {
+    margin-top: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: 1.0625rem;
+  }
+</style>
